@@ -4,7 +4,7 @@
 create table profiles
 (
     id                    bigserial primary key,
-    user_name             varchar(50)  not null,
+    user_name             varchar(50)  not null unique,
     password              varchar(200) not null,
     profile_photo         varchar(300),
     role_id               bigint references roles (id),
