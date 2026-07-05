@@ -1,6 +1,8 @@
 package com.github.melnikanna6766a11y.streaming_service.services;
 
+import com.github.melnikanna6766a11y.streaming_service.dto.ProfileDto;
 import com.github.melnikanna6766a11y.streaming_service.entity.Profile;
+import com.github.melnikanna6766a11y.streaming_service.repositories.CountryCodeRepository;
 import com.github.melnikanna6766a11y.streaming_service.repositories.ProfileRepository;
 import com.github.melnikanna6766a11y.streaming_service.repositories.RoleRepository;
 import org.springframework.stereotype.Service;
@@ -12,10 +14,19 @@ import java.util.Set;
 public class ProfileService {
     private final ProfileRepository profileRepository;
     private final RoleRepository roleRepository;
+    private final CountryCodeRepository countryCodeRepository;
 
-    public ProfileService(ProfileRepository profileRepository, RoleRepository roleRepository) {
+    public ProfileService(ProfileRepository profileRepository, RoleRepository roleRepository, CountryCodeRepository countryCodeRepository) {
         this.profileRepository = profileRepository;
         this.roleRepository = roleRepository;
+        this.countryCodeRepository = countryCodeRepository;
+    }
+
+    public void saveProfile(long id, ProfileDto profileDto) {
+        Profile profile = profileRepository.findById(id).orElseThrow();
+        profile.setUserName(profileDto.userName());
+        profile.setProfilePhoto(profileDto.profilePhoto());
+        profileRepository.save(profile);
     }
 
     public Profile getProfileByUserName(String userName) {
@@ -26,8 +37,9 @@ public class ProfileService {
         return profileRepository.findByUserName(userName) != null;
     }
 
-    public void addProfile(Profile profile, long roleId) {
+    public void addProfile(Profile profile, long roleId ,String countryCode) {
         profile.setRole(roleRepository.findById(roleId).orElseThrow());
+        profile.setCountryCode(countryCodeRepository.findById(countryCode).orElseThrow());
         profileRepository.save(profile);
     }
 
@@ -50,7 +62,7 @@ public class ProfileService {
     }
 
     public Set<Profile> getFollowings(long id) {
-        return profileRepository.findFollowingByProfileId(id);
+        return profileRepository.findFollowingById(id);
     }
 
     @Transactional

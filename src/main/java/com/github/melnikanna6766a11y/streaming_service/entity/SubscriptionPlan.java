@@ -12,6 +12,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.math.BigDecimal;
 import java.util.Set;
 
 @Entity
@@ -28,7 +29,7 @@ public class SubscriptionPlan {
     private String type;
 
     @Column(name = "cost_per_month")
-    private float costPerMonth;
+    private BigDecimal costPerMonth;
 
     @OneToMany(mappedBy = "subscription", fetch = FetchType.LAZY)
     private Set<Profile> profiles;

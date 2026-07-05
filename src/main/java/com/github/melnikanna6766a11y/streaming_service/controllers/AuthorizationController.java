@@ -3,6 +3,7 @@ package com.github.melnikanna6766a11y.streaming_service.controllers;
 import com.github.melnikanna6766a11y.streaming_service.entity.CountryCode;
 import com.github.melnikanna6766a11y.streaming_service.entity.Profile;
 import com.github.melnikanna6766a11y.streaming_service.services.ProfileService;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
@@ -25,32 +26,33 @@ public class AuthorizationController {
 
 
     @PostMapping("/signin")
-    public void signInProfile(@RequestParam String userName, @RequestParam String password) {
+    public ResponseEntity<String> signInProfile(@RequestParam String userName, @RequestParam String password) {
         Authentication authenticationRequest = UsernamePasswordAuthenticationToken
                 .unauthenticated(userName, password);
         Authentication authenticationResponse = this.authenticationManager.authenticate(authenticationRequest);
+        return ResponseEntity.ok("ok");
     }
 
-    @PostMapping("/sigup")
-    public void createProfile(@RequestParam String userName, @RequestParam String password, @RequestParam CountryCode countryCode) {
+    @PostMapping("/signup")
+    public ResponseEntity<String> createProfile(@RequestParam String userName, @RequestParam String password, @RequestParam String countryCode) {
         if (!profileService.haveProfile(userName)) {
             Profile profile = new Profile();
             profile.setUserName(userName);
             profile.setPassword(password);
-            profile.setCountryCode(countryCode);
-            profileService.addProfile(profile, 2);
+            profileService.addProfile(profile, 2, countryCode);
         }
+        return ResponseEntity.ok("ok");
     }
 
     @PostMapping("/signinArtist")
-    public void signInOrCreateLikeArtist(@RequestParam String userName, @RequestParam String password, @RequestParam CountryCode countryCode) {
+    public ResponseEntity<String> signInOrCreateLikeArtist(@RequestParam String userName, @RequestParam String password, @RequestParam String countryCode) {
         if (!profileService.haveProfile(userName)) {
             Profile profile = new Profile();
             profile.setUserName(userName);
             profile.setPassword(password);
-            profile.setCountryCode(countryCode);
-            profileService.addProfile(profile, 3);
+            profileService.addProfile(profile, 3, countryCode);
         }
+        return ResponseEntity.ok("ok");
     }
 
 }
