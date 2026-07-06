@@ -24,7 +24,7 @@ public class AlbumType {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column
+    @Column(name = "album_type")
     private String type;
 
     @OneToMany(mappedBy = "albumType", fetch = FetchType.LAZY)
