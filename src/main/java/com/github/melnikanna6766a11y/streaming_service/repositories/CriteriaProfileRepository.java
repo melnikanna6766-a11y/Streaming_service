@@ -59,6 +59,6 @@ public class CriteriaProfileRepository {
                 .select(playlistTrackJoin.get("genres"))
                 .where(profileRoot.equalTo(id)).groupBy(criteriaBuilder.count(playlistTrackJoin.get("genres")));
         TypedQuery<Genre> typedQuery = entityManager.createQuery(criteriaQuery).setHint("jakarta.persistence.loadgraph", entityGraph);
-        typedQuery.setMaxResults(5).getResultList();
+        return typedQuery.setMaxResults(5).getResultList();
     }
 }
