@@ -1,6 +1,6 @@
 package com.github.melnikanna6766a11y.streaming_service.controllers;
 
-import com.github.melnikanna6766a11y.streaming_service.dto.ArtistDto;
+import com.github.melnikanna6766a11y.streaming_service.dto.UserDto;
 import com.github.melnikanna6766a11y.streaming_service.dto.UserResponse;
 import com.github.melnikanna6766a11y.streaming_service.entity.Profile;
 import com.github.melnikanna6766a11y.streaming_service.mappers.ProfileMapper;
@@ -32,11 +32,11 @@ public class UserController {
     @GetMapping("/{id}")
     public UserResponse getUser(@PathVariable long id) {
         Profile profile = profileService.getProfileById(id);
-        ArtistDto artistDto = profileMapper.toArtistDto(profile);
+        UserDto userDto = profileMapper.toArtistDto(profile);
         if (profile.getRole().getRole().equals("ARTIST")) {
-            return new UserResponse(artistDto, trackService.getMostPopularTracksOfArtist(id));
+            return new UserResponse(userDto, trackService.getPopularTracksOfArtist(id));
         } else {
-            return new UserResponse(artistDto, null);
+            return new UserResponse(userDto, null);
         }
     }
 

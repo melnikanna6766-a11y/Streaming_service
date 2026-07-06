@@ -33,7 +33,7 @@ public class TrackService {
         this.trackPlaylistRepository = trackPlaylistRepository;
     }
 
-    public Set<TrackDto> getMostPopularTracksOfArtist(long id) {
+    public Set<TrackDto> getPopularTracksOfArtist(long id) {
         return null;
     }
 

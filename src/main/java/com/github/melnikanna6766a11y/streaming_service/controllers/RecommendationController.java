@@ -28,7 +28,7 @@ public class RecommendationController {
         this.playlistMapper = playlistMapper;
     }
 
-    @RequestMapping("/home")
+    @RequestMapping("/recommendation")
     public RecommendationPageResponse homePage(@AuthenticationPrincipal UserDetails userDetails) {
         Profile profile = profileService.getProfileByUserName(userDetails.getUsername());
         return new RecommendationPageResponse(

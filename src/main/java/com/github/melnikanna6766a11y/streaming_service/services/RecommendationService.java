@@ -4,11 +4,9 @@ import com.github.melnikanna6766a11y.streaming_service.dto.AlbumDto;
 import com.github.melnikanna6766a11y.streaming_service.dto.GeneratePlaylistResponse;
 import com.github.melnikanna6766a11y.streaming_service.dto.PlaylistDto;
 import com.github.melnikanna6766a11y.streaming_service.dto.ProfileDto;
-import com.github.melnikanna6766a11y.streaming_service.dto.TrackDto;
 import com.github.melnikanna6766a11y.streaming_service.entity.Album;
 import com.github.melnikanna6766a11y.streaming_service.entity.Profile;
 import com.github.melnikanna6766a11y.streaming_service.repositories.CriteriaProfileRepository;
-import com.github.melnikanna6766a11y.streaming_service.repositories.ProfileRepository;
 import com.github.melnikanna6766a11y.streaming_service.repositories.RoleRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -43,7 +41,7 @@ public class RecommendationService {
     }
 
     public Set<PlaylistDto> getPlaylistsByGenres(long id) {
-
+        return null;
     }
 
     @Transactional
@@ -68,9 +66,6 @@ public class RecommendationService {
     }
 
     public GeneratePlaylistResponse generatePlaylist(String type, PlaylistDto playlist, String userName) {
-
-        Set<TrackDto> tracks = new HashSet<>();
-        GeneratePlaylistResponse generatePlaylistResponse = new GeneratePlaylistResponse(playlist.playlistName(), );
         return null;
     }
 }

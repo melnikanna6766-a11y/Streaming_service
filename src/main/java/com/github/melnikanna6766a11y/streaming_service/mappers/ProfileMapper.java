@@ -1,6 +1,6 @@
 package com.github.melnikanna6766a11y.streaming_service.mappers;
 
-import com.github.melnikanna6766a11y.streaming_service.dto.ArtistDto;
+import com.github.melnikanna6766a11y.streaming_service.dto.UserDto;
 import com.github.melnikanna6766a11y.streaming_service.dto.FollowingResponse;
 import com.github.melnikanna6766a11y.streaming_service.dto.ProfileResponse;
 import com.github.melnikanna6766a11y.streaming_service.entity.Profile;
@@ -15,7 +15,7 @@ public interface ProfileMapper {
     public ProfileResponse toProfileResponse(Profile profile);
 
     @Mapping(target = "followersCount", expression = "java(profile.getFollowers().size())")
-    public ArtistDto toArtistDto(Profile profile);
+    public UserDto toArtistDto(Profile profile);
 
     public Set<FollowingResponse> toFollowingResponseSet(Set<Profile> profiles);
 }

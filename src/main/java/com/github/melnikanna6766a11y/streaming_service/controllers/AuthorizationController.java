@@ -44,8 +44,8 @@ public class AuthorizationController {
         return ResponseEntity.ok("ok");
     }
 
-    @PostMapping("/signinArtist")
-    public ResponseEntity<String> signInOrCreateLikeArtist(@RequestParam String userName, @RequestParam String password, @RequestParam String countryCode) {
+    @PostMapping("/signupArtist")
+    public ResponseEntity<String> signupArtist(@RequestParam String userName, @RequestParam String password, @RequestParam String countryCode) {
         if (!profileService.haveProfile(userName)) {
             Profile profile = new Profile();
             profile.setUserName(userName);
