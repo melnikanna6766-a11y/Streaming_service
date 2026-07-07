@@ -22,18 +22,10 @@ import org.springframework.web.bind.annotation.RestController;
 @AllArgsConstructor
 public class UserController {
     private final ProfileService profileService;
-    private final ProfileMapper profileMapper;
-    private final TrackService trackService;
 
     @GetMapping("/{id}")
     public UserResponse getUser(@PathVariable long id) {
-        Profile profile = profileService.getProfileById(id);
-        UserDto userDto = profileMapper.toArtistDto(profile);
-        if (profile.getRole().getRole().equals("ARTIST")) {
-            return new UserResponse(userDto, trackService.getPopularTracksOfArtist(id));
-        } else {
-            return new UserResponse(userDto, null);
-        }
+        return profileService.getUserInfo(id);
     }
 
     @PostMapping("/{id}")

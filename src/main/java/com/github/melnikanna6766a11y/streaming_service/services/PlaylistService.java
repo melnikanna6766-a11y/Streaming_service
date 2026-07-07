@@ -1,7 +1,8 @@
 package com.github.melnikanna6766a11y.streaming_service.services;
 
-import com.github.melnikanna6766a11y.streaming_service.entity.Playlist;
+import com.github.melnikanna6766a11y.streaming_service.dto.PlaylistResponse;
 import com.github.melnikanna6766a11y.streaming_service.entity.Profile;
+import com.github.melnikanna6766a11y.streaming_service.mappers.PlaylistMapper;
 import com.github.melnikanna6766a11y.streaming_service.repositories.PlaylistRepository;
 import com.github.melnikanna6766a11y.streaming_service.repositories.ProfileRepository;
 import lombok.AllArgsConstructor;
@@ -13,9 +14,10 @@ import org.springframework.transaction.annotation.Transactional;
 public class PlaylistService {
     private final PlaylistRepository playlistRepository;
     private final ProfileRepository profileRepository;
+    private final PlaylistMapper playlistMapper;
 
-    public Playlist getPlaylistById(long id) {
-        return playlistRepository.findById(id).orElseThrow();
+    public PlaylistResponse getPlaylistById(long id) {
+        return playlistMapper.toPlaylistResponse(playlistRepository.findById(id).orElseThrow());
     }
 
     @Transactional

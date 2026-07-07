@@ -1,7 +1,9 @@
 package com.github.melnikanna6766a11y.streaming_service.services;
 
+import com.github.melnikanna6766a11y.streaming_service.dto.SubscriptionPlanResponse;
 import com.github.melnikanna6766a11y.streaming_service.entity.Profile;
 import com.github.melnikanna6766a11y.streaming_service.entity.SubscriptionPlan;
+import com.github.melnikanna6766a11y.streaming_service.mappers.SubscriptionMapper;
 import com.github.melnikanna6766a11y.streaming_service.repositories.ProfileRepository;
 import com.github.melnikanna6766a11y.streaming_service.repositories.SubscriptionPlansRepository;
 import lombok.AllArgsConstructor;
@@ -16,9 +18,10 @@ import java.util.List;
 public class SubscriptionService {
     private final SubscriptionPlansRepository subscriptionPlansRepository;
     private final ProfileRepository profileRepository;
+    private final SubscriptionMapper subscriptionMapper;
 
-    public List<SubscriptionPlan> getSubscriptionPlans() {
-        return subscriptionPlansRepository.findAll();
+    public List<SubscriptionPlanResponse> getSubscriptionPlans() {
+        return subscriptionMapper.toSubscriptionPlanResponse(subscriptionPlansRepository.findAll());
     }
 
     @Transactional

@@ -5,6 +5,7 @@ import com.github.melnikanna6766a11y.streaming_service.dto.TrackDto;
 import com.github.melnikanna6766a11y.streaming_service.entity.Album;
 import com.github.melnikanna6766a11y.streaming_service.entity.Genre;
 import com.github.melnikanna6766a11y.streaming_service.entity.Track;
+import com.github.melnikanna6766a11y.streaming_service.mappers.AlbumMapper;
 import com.github.melnikanna6766a11y.streaming_service.repositories.AlbumTypeRepository;
 import com.github.melnikanna6766a11y.streaming_service.repositories.AlbumsRepository;
 import com.github.melnikanna6766a11y.streaming_service.repositories.GenresRepository;
@@ -21,9 +22,10 @@ public class AlbumService {
     private final AlbumsRepository albumsRepository;
     private final AlbumTypeRepository albumTypeRepository;
     private final GenresRepository genresRepository;
+    private final AlbumMapper albumMapper;
 
-    public Album getAlbumById(long id) {
-        return albumsRepository.findById(id).orElseThrow();
+    public AlbumResponse getAlbumById(long id) {
+        return albumMapper.toAlbumResponse(albumsRepository.findById(id).orElseThrow());
     }
 
     @Transactional

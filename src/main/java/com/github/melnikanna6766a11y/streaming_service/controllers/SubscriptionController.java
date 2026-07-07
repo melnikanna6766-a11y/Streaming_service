@@ -1,10 +1,8 @@
 package com.github.melnikanna6766a11y.streaming_service.controllers;
 
 import com.github.melnikanna6766a11y.streaming_service.dto.SubscriptionPlanResponse;
-import com.github.melnikanna6766a11y.streaming_service.mappers.SubscriptionMapper;
 import com.github.melnikanna6766a11y.streaming_service.services.SubscriptionService;
 import lombok.AllArgsConstructor;
-import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -20,11 +18,10 @@ import java.util.List;
 @AllArgsConstructor
 public class SubscriptionController {
     private final SubscriptionService subscriptionService;
-    private final SubscriptionMapper subscriptionMapper;
 
     @GetMapping
     public List<SubscriptionPlanResponse> getSubscriptionPlans() {
-        return subscriptionMapper.toSubscriptionPlanResponse(subscriptionService.getSubscriptionPlans());
+        return subscriptionService.getSubscriptionPlans();
     }
 
     @PostMapping("/{id}")

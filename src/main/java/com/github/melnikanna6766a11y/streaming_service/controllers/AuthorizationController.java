@@ -1,10 +1,8 @@
 package com.github.melnikanna6766a11y.streaming_service.controllers;
 
-import com.github.melnikanna6766a11y.streaming_service.entity.CountryCode;
 import com.github.melnikanna6766a11y.streaming_service.entity.Profile;
 import com.github.melnikanna6766a11y.streaming_service.services.ProfileService;
 import lombok.AllArgsConstructor;
-import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;

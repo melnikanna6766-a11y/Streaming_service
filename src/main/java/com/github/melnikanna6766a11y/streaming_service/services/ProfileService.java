@@ -1,10 +1,16 @@
 package com.github.melnikanna6766a11y.streaming_service.services;
 
+import com.github.melnikanna6766a11y.streaming_service.dto.FollowingResponse;
 import com.github.melnikanna6766a11y.streaming_service.dto.ProfileDto;
+import com.github.melnikanna6766a11y.streaming_service.dto.ProfileResponse;
+import com.github.melnikanna6766a11y.streaming_service.dto.UserDto;
+import com.github.melnikanna6766a11y.streaming_service.dto.UserResponse;
 import com.github.melnikanna6766a11y.streaming_service.entity.Profile;
+import com.github.melnikanna6766a11y.streaming_service.mappers.ProfileMapper;
 import com.github.melnikanna6766a11y.streaming_service.repositories.CountryCodeRepository;
 import com.github.melnikanna6766a11y.streaming_service.repositories.ProfileRepository;
 import com.github.melnikanna6766a11y.streaming_service.repositories.RoleRepository;
+import com.github.melnikanna6766a11y.streaming_service.repositories.TrackRepository;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -17,6 +23,8 @@ public class ProfileService {
     private final ProfileRepository profileRepository;
     private final RoleRepository roleRepository;
     private final CountryCodeRepository countryCodeRepository;
+    private final ProfileMapper profileMapper;
+    private final TrackRepository trackRepository;
 
     public void saveProfile(long id, ProfileDto profileDto) {
         Profile profile = profileRepository.findById(id).orElseThrow();
@@ -39,8 +47,15 @@ public class ProfileService {
         profileRepository.save(profile);
     }
 
-    public Profile getProfileById(long id) {
-        return profileRepository.findById(id).orElseThrow();
+    public ProfileResponse getProfileById(long id) {
+        return profileMapper.toProfileResponse(profileRepository.findById(id).orElseThrow());
+    }
+
+    public UserResponse getUserInfo(long id) {
+        Profile profile = profileRepository.findById(id).orElseThrow();
+        UserDto userDto = profileMapper.toArtistDto(profile);
+        return new UserResponse(userDto, trackRepository.findPopularTracksOfArtist(id));
+
     }
 
     @Transactional
@@ -57,8 +72,8 @@ public class ProfileService {
         profileRepository.save(user);
     }
 
-    public Set<Profile> getFollowings(long id) {
-        return profileRepository.findFollowingById(id);
+    public Set<FollowingResponse> getFollowings(long id) {
+        return profileMapper.toFollowingResponseSet(profileRepository.findFollowingById(id));
     }
 
     @Transactional

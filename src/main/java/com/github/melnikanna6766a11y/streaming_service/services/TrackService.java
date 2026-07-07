@@ -5,6 +5,7 @@ import com.github.melnikanna6766a11y.streaming_service.entity.Playlist;
 import com.github.melnikanna6766a11y.streaming_service.entity.Profile;
 import com.github.melnikanna6766a11y.streaming_service.entity.Track;
 import com.github.melnikanna6766a11y.streaming_service.entity.TrackPlaylist;
+import com.github.melnikanna6766a11y.streaming_service.mappers.TrackMapper;
 import com.github.melnikanna6766a11y.streaming_service.repositories.PlaylistRepository;
 import com.github.melnikanna6766a11y.streaming_service.repositories.ProfileRepository;
 import com.github.melnikanna6766a11y.streaming_service.repositories.TrackPlaylistRepository;
@@ -23,6 +24,7 @@ public class TrackService {
     private final ProfileRepository profileRepository;
     private final PlaylistRepository playlistRepository;
     private final TrackPlaylistRepository trackPlaylistRepository;
+    private final TrackMapper trackMapper;
 
     public Set<TrackDto> getPopularTracksOfArtist(long id) {
         return null;
@@ -49,7 +51,7 @@ public class TrackService {
         }
     }
 
-    public Track getTrack(long id) {
-        return trackRepository.findById(id).orElseThrow();
+    public TrackDto getTrack(long id) {
+        return trackMapper.toTrackDto(trackRepository.findById(id).orElseThrow());
     }
 }

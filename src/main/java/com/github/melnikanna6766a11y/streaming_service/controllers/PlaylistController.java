@@ -3,11 +3,9 @@ package com.github.melnikanna6766a11y.streaming_service.controllers;
 import com.github.melnikanna6766a11y.streaming_service.dto.GeneratePlaylistResponse;
 import com.github.melnikanna6766a11y.streaming_service.dto.PlaylistDto;
 import com.github.melnikanna6766a11y.streaming_service.dto.PlaylistResponse;
-import com.github.melnikanna6766a11y.streaming_service.mappers.PlaylistMapper;
 import com.github.melnikanna6766a11y.streaming_service.services.PlaylistService;
 import com.github.melnikanna6766a11y.streaming_service.services.RecommendationService;
 import lombok.AllArgsConstructor;
-import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -27,12 +25,11 @@ import java.util.Set;
 public class PlaylistController {
 
     private final PlaylistService playlistService;
-    private final PlaylistMapper playlistMapper;
     private final RecommendationService recommendationService;
 
     @GetMapping("/{id}")
     public PlaylistResponse getPlaylistTracks(@PathVariable("id") long playlistId) {
-        return playlistMapper.toPlaylistResponse(playlistService.getPlaylistById(playlistId));
+        return playlistService.getPlaylistById(playlistId);
     }
 
     @GetMapping("/mix")
