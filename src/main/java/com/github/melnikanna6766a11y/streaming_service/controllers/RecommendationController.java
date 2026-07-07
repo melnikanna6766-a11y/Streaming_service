@@ -23,12 +23,6 @@ public class RecommendationController {
 
     @RequestMapping("/recommendation")
     public RecommendationPageResponse homePage(@AuthenticationPrincipal UserDetails userDetails) {
-        Profile profile = profileService.getProfileByUserName(userDetails.getUsername());
-        return new RecommendationPageResponse(
-                playlistMapper.toProfilePlaylistDto(profile.getPlaylists()),
-                recommendationService.getPlaylistsByArtists(profile.getId()),
-                recommendationService.getPlaylistsByGenres(profile.getId()),
-                recommendationService.getAlbums(profile.getId())
-        );
+        return recommendationService.getRecommendation(userDetails);
     }
 }
