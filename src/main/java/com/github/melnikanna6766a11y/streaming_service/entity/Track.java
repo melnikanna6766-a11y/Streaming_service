@@ -34,6 +34,9 @@ public class Track {
     @Column
     private byte[] track;
 
+    @Column
+    long listens;
+
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "album_id")
     private Album album;

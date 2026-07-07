@@ -7,5 +7,6 @@ public record TrackDto(
         String trackName,
         byte[] track,
         AlbumDto album,
-        Set<Long> genres) {
+        Set<Long> genres,
+        long listens) {
 }

@@ -7,6 +7,7 @@ import com.github.melnikanna6766a11y.streaming_service.dto.UserDto;
 import com.github.melnikanna6766a11y.streaming_service.dto.UserResponse;
 import com.github.melnikanna6766a11y.streaming_service.entity.Profile;
 import com.github.melnikanna6766a11y.streaming_service.mappers.ProfileMapper;
+import com.github.melnikanna6766a11y.streaming_service.mappers.TrackMapper;
 import com.github.melnikanna6766a11y.streaming_service.repositories.CountryCodeRepository;
 import com.github.melnikanna6766a11y.streaming_service.repositories.ProfileRepository;
 import com.github.melnikanna6766a11y.streaming_service.repositories.RoleRepository;
@@ -25,6 +26,7 @@ public class ProfileService {
     private final CountryCodeRepository countryCodeRepository;
     private final ProfileMapper profileMapper;
     private final TrackRepository trackRepository;
+    private final TrackMapper trackMapper;
 
     public void saveProfile(long id, ProfileDto profileDto) {
         Profile profile = profileRepository.findById(id).orElseThrow();
@@ -54,7 +56,7 @@ public class ProfileService {
     public UserResponse getUserInfo(long id) {
         Profile profile = profileRepository.findById(id).orElseThrow();
         UserDto userDto = profileMapper.toArtistDto(profile);
-        return new UserResponse(userDto, trackRepository.findPopularTracksOfArtist(id));
+        return new UserResponse(userDto, trackMapper.toTrackDtoSet(trackRepository.findPopularTracksOfArtist(id)));
 
     }
 
