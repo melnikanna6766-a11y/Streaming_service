@@ -8,6 +8,7 @@ import com.github.melnikanna6766a11y.streaming_service.entity.Track;
 import com.github.melnikanna6766a11y.streaming_service.repositories.AlbumTypeRepository;
 import com.github.melnikanna6766a11y.streaming_service.repositories.AlbumsRepository;
 import com.github.melnikanna6766a11y.streaming_service.repositories.GenresRepository;
+import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -15,19 +16,11 @@ import java.util.HashSet;
 import java.util.Set;
 
 @Service
+@AllArgsConstructor
 public class AlbumService {
     private final AlbumsRepository albumsRepository;
     private final AlbumTypeRepository albumTypeRepository;
     private final GenresRepository genresRepository;
-
-    public AlbumService(
-            AlbumsRepository albumsRepository,
-            AlbumTypeRepository albumTypeRepository,
-            GenresRepository genresRepository) {
-        this.albumsRepository = albumsRepository;
-        this.albumTypeRepository = albumTypeRepository;
-        this.genresRepository = genresRepository;
-    }
 
     public Album getAlbumById(long id) {
         return albumsRepository.findById(id).orElseThrow();

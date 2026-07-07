@@ -4,6 +4,7 @@ import com.github.melnikanna6766a11y.streaming_service.entity.Profile;
 import com.github.melnikanna6766a11y.streaming_service.entity.SubscriptionPlan;
 import com.github.melnikanna6766a11y.streaming_service.repositories.ProfileRepository;
 import com.github.melnikanna6766a11y.streaming_service.repositories.SubscriptionPlansRepository;
+import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -11,14 +12,10 @@ import java.time.LocalDate;
 import java.util.List;
 
 @Service
+@AllArgsConstructor
 public class SubscriptionService {
     private final SubscriptionPlansRepository subscriptionPlansRepository;
     private final ProfileRepository profileRepository;
-
-    public SubscriptionService(SubscriptionPlansRepository subscriptionPlansRepository, ProfileRepository profileRepository) {
-        this.subscriptionPlansRepository = subscriptionPlansRepository;
-        this.profileRepository = profileRepository;
-    }
 
     public List<SubscriptionPlan> getSubscriptionPlans() {
         return subscriptionPlansRepository.findAll();

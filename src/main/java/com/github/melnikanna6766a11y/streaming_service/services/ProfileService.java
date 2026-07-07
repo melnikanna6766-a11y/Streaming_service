@@ -5,22 +5,18 @@ import com.github.melnikanna6766a11y.streaming_service.entity.Profile;
 import com.github.melnikanna6766a11y.streaming_service.repositories.CountryCodeRepository;
 import com.github.melnikanna6766a11y.streaming_service.repositories.ProfileRepository;
 import com.github.melnikanna6766a11y.streaming_service.repositories.RoleRepository;
+import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Set;
 
 @Service
+@AllArgsConstructor
 public class ProfileService {
     private final ProfileRepository profileRepository;
     private final RoleRepository roleRepository;
     private final CountryCodeRepository countryCodeRepository;
-
-    public ProfileService(ProfileRepository profileRepository, RoleRepository roleRepository, CountryCodeRepository countryCodeRepository) {
-        this.profileRepository = profileRepository;
-        this.roleRepository = roleRepository;
-        this.countryCodeRepository = countryCodeRepository;
-    }
 
     public void saveProfile(long id, ProfileDto profileDto) {
         Profile profile = profileRepository.findById(id).orElseThrow();

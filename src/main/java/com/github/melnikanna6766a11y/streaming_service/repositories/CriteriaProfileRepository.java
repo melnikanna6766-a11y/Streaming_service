@@ -13,6 +13,7 @@ import jakarta.persistence.criteria.CriteriaBuilder;
 import jakarta.persistence.criteria.CriteriaQuery;
 import jakarta.persistence.criteria.Join;
 import jakarta.persistence.criteria.Root;
+import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -20,12 +21,9 @@ import java.util.List;
 import java.util.Set;
 
 @Component
+@AllArgsConstructor
 public class CriteriaProfileRepository {
     private final EntityManager entityManager;
-
-    public CriteriaProfileRepository(EntityManager entityManager) {
-        this.entityManager = entityManager;
-    }
 
     @Transactional
     public Set<Profile> findFollowingArtistByProfile(long id, Role role) {

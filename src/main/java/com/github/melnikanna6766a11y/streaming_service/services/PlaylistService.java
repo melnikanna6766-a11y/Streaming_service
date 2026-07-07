@@ -4,18 +4,15 @@ import com.github.melnikanna6766a11y.streaming_service.entity.Playlist;
 import com.github.melnikanna6766a11y.streaming_service.entity.Profile;
 import com.github.melnikanna6766a11y.streaming_service.repositories.PlaylistRepository;
 import com.github.melnikanna6766a11y.streaming_service.repositories.ProfileRepository;
+import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
+@AllArgsConstructor
 public class PlaylistService {
     private final PlaylistRepository playlistRepository;
     private final ProfileRepository profileRepository;
-
-    public PlaylistService(PlaylistRepository playlistRepository, ProfileRepository profileRepository) {
-        this.playlistRepository = playlistRepository;
-        this.profileRepository = profileRepository;
-    }
 
     public Playlist getPlaylistById(long id) {
         return playlistRepository.findById(id).orElseThrow();

@@ -9,6 +9,7 @@ import com.github.melnikanna6766a11y.streaming_service.repositories.PlaylistRepo
 import com.github.melnikanna6766a11y.streaming_service.repositories.ProfileRepository;
 import com.github.melnikanna6766a11y.streaming_service.repositories.TrackPlaylistRepository;
 import com.github.melnikanna6766a11y.streaming_service.repositories.TrackRepository;
+import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -16,22 +17,12 @@ import java.time.LocalDate;
 import java.util.Set;
 
 @Service
+@AllArgsConstructor
 public class TrackService {
     private final TrackRepository trackRepository;
     private final ProfileRepository profileRepository;
     private final PlaylistRepository playlistRepository;
     private final TrackPlaylistRepository trackPlaylistRepository;
-
-    public TrackService(
-            TrackRepository trackRepository,
-            ProfileRepository profileRepository,
-            PlaylistRepository playlistRepository,
-            TrackPlaylistRepository trackPlaylistRepository) {
-        this.trackRepository = trackRepository;
-        this.profileRepository = profileRepository;
-        this.playlistRepository = playlistRepository;
-        this.trackPlaylistRepository = trackPlaylistRepository;
-    }
 
     public Set<TrackDto> getPopularTracksOfArtist(long id) {
         return null;

@@ -8,6 +8,7 @@ import com.github.melnikanna6766a11y.streaming_service.entity.Album;
 import com.github.melnikanna6766a11y.streaming_service.entity.Profile;
 import com.github.melnikanna6766a11y.streaming_service.repositories.CriteriaProfileRepository;
 import com.github.melnikanna6766a11y.streaming_service.repositories.RoleRepository;
+import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -17,14 +18,10 @@ import java.util.Random;
 import java.util.Set;
 
 @Service
+@AllArgsConstructor
 public class RecommendationService {
     private final CriteriaProfileRepository criteriaProfileRepository;
     private final RoleRepository roleRepository;
-
-    public RecommendationService(CriteriaProfileRepository criteriaProfileRepository, RoleRepository roleRepository) {
-        this.criteriaProfileRepository = criteriaProfileRepository;
-        this.roleRepository = roleRepository;
-    }
 
     @Transactional
     public Set<PlaylistDto> getPlaylistsByArtists(long id) {
