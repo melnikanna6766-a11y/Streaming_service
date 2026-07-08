@@ -35,9 +35,8 @@ public class PlaylistController {
     @GetMapping("/mix")
     public GeneratePlaylistResponse getGeneratedPlaylist(
             @RequestParam("type") String type,
-            @RequestBody PlaylistDto playlist,
-            @AuthenticationPrincipal UserDetails userDetails) {
-        return recommendationService.generatePlaylist(type, playlist, userDetails.getUsername());
+            @RequestBody PlaylistDto playlist) {
+        return recommendationService.generatePlaylist(type, playlist);
     }
 
     @PostMapping("/{id}")

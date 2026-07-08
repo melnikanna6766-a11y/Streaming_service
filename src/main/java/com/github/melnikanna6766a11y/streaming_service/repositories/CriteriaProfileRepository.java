@@ -8,9 +8,11 @@ import com.github.melnikanna6766a11y.streaming_service.entity.Role;
 import com.github.melnikanna6766a11y.streaming_service.entity.Track;
 import jakarta.persistence.EntityGraph;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.Subgraph;
 import jakarta.persistence.TypedQuery;
 import jakarta.persistence.criteria.CriteriaBuilder;
 import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Expression;
 import jakarta.persistence.criteria.Join;
 import jakarta.persistence.criteria.Root;
 import lombok.AllArgsConstructor;
@@ -45,17 +47,19 @@ public class CriteriaProfileRepository {
     @Transactional
     public List<Genre> findGenresForProfile(long id) {
         EntityGraph<?> entityGraph = entityManager.createEntityGraph(Profile.class);
-        entityGraph.addAttributeNode("playlists");
-        entityGraph.addSubgraph("playlists").addAttributeNode("tracks");
-        entityGraph.addSubgraph("tracks").addAttributeNode("genres");
+        Subgraph<Playlist> playlistSubgraph = entityGraph.addSubgraph("playlists");
+        playlistSubgraph.addSubgraph("tracks").addAttributeNode("genres");
         CriteriaBuilder criteriaBuilder = entityManager.getCriteriaBuilder();
         CriteriaQuery<Genre> criteriaQuery = criteriaBuilder.createQuery(Genre.class);
         Root<Profile> profileRoot = criteriaQuery.from(Profile.class);
         Join<Profile, Playlist> profilePlaylistJoin = profileRoot.join("playlists");
         Join<Playlist, Track> playlistTrackJoin = profilePlaylistJoin.join("tracks");
+        Join<Track, Genre> trackGenreJoin = playlistTrackJoin.join("genre");
         criteriaQuery
-                .select(playlistTrackJoin.get("genres"))
-                .where(profileRoot.equalTo(id)).groupBy(criteriaBuilder.count(playlistTrackJoin.get("genres")));
+                .select(trackGenreJoin)
+                .where(criteriaBuilder.equal(profileRoot.get("id"), id))
+                .groupBy(trackGenreJoin.get("id"))
+                .groupBy((Expression<?>) criteriaBuilder.desc(criteriaBuilder.count(trackGenreJoin)));
         TypedQuery<Genre> typedQuery = entityManager.createQuery(criteriaQuery).setHint("jakarta.persistence.loadgraph", entityGraph);
         return typedQuery.setMaxResults(5).getResultList();
     }

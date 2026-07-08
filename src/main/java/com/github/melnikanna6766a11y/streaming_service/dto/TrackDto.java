@@ -1,5 +1,7 @@
 package com.github.melnikanna6766a11y.streaming_service.dto;
 
+import com.github.melnikanna6766a11y.streaming_service.entity.Genre;
+
 import java.util.Set;
 
 public record TrackDto(
@@ -7,6 +9,6 @@ public record TrackDto(
         String trackName,
         byte[] track,
         AlbumDto album,
-        Set<Long> genres,
+        Set<GenreDto> genres,
         long listens) {
 }

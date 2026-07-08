@@ -1,6 +1,7 @@
 package com.github.melnikanna6766a11y.streaming_service.services;
 
 import com.github.melnikanna6766a11y.streaming_service.dto.AlbumResponse;
+import com.github.melnikanna6766a11y.streaming_service.dto.GenreDto;
 import com.github.melnikanna6766a11y.streaming_service.dto.TrackDto;
 import com.github.melnikanna6766a11y.streaming_service.entity.Album;
 import com.github.melnikanna6766a11y.streaming_service.entity.Genre;
@@ -14,6 +15,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.HashSet;
+import java.util.NoSuchElementException;
 import java.util.Set;
 
 @Service
@@ -25,14 +27,14 @@ public class AlbumService {
     private final AlbumMapper albumMapper;
 
     public AlbumResponse getAlbumById(long id) {
-        return albumMapper.toAlbumResponse(albumsRepository.findById(id).orElseThrow());
+        return albumMapper.toAlbumResponse(albumsRepository.findById(id).orElseThrow(NoSuchElementException::new));
     }
 
     @Transactional
     public void createAlbum(AlbumResponse album) {
         Album newAlbum = new Album();
         newAlbum.setAlbumName(album.albumName());
-        newAlbum.setAlbumType(albumTypeRepository.findById(album.albumType().getId()).orElseThrow());
+        newAlbum.setAlbumType(albumTypeRepository.findById(album.albumType().getId()).orElseThrow(NoSuchElementException::new));
         newAlbum.setLabels(album.labels());
         newAlbum.setReleaseDate(album.releaseDate());
         albumsRepository.save(newAlbum);
@@ -44,8 +46,8 @@ public class AlbumService {
         Set<Genre> genres = new HashSet<>();
         track.setTrackName(trackDto.trackName());
         track.setTrack(trackDto.track());
-        for (Long genreId: trackDto.genres()){
-            genres.add(genresRepository.findById(genreId).orElseThrow());
+        for (GenreDto genre: trackDto.genres()){
+            genres.add(genresRepository.findById(genre.id()).orElseThrow());
         }
         track.setGenres(genres);
         album.getTracks().add(track);

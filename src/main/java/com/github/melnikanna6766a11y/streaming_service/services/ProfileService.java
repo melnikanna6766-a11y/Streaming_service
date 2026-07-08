@@ -13,9 +13,11 @@ import com.github.melnikanna6766a11y.streaming_service.repositories.ProfileRepos
 import com.github.melnikanna6766a11y.streaming_service.repositories.RoleRepository;
 import com.github.melnikanna6766a11y.streaming_service.repositories.TrackRepository;
 import lombok.AllArgsConstructor;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.awt.print.Pageable;
 import java.util.Set;
 
 @Service
@@ -56,8 +58,7 @@ public class ProfileService {
     public UserResponse getUserInfo(long id) {
         Profile profile = profileRepository.findById(id).orElseThrow();
         UserDto userDto = profileMapper.toArtistDto(profile);
-        return new UserResponse(userDto, trackMapper.toTrackDtoSet(trackRepository.findPopularTracksOfArtist(id)));
-
+        return new UserResponse(userDto, trackMapper.toTrackDtoList(trackRepository.findPopularTracksOfArtist(id, (Pageable) PageRequest.of(0, 10))));
     }
 
     @Transactional

@@ -24,7 +24,7 @@ public class AlbumController {
     }
 
     @RolesAllowed("ARTIST")
-    @PostMapping("/{id}")
+    @PostMapping("/{id}/edit")
     public void editAlbum(@PathVariable long id, @RequestBody AlbumResponse album) {
         albumService.createAlbum(album);
     }
@@ -35,6 +35,7 @@ public class AlbumController {
         albumService.createAlbum(album);
     }
 
+    @RolesAllowed("ARTIST")
     @PostMapping("/{id}")
     public void addTrackInAlbum(@RequestBody TrackDto trackDto, @PathVariable long id) {
         albumService.addTrackInAlbum(trackDto, id);

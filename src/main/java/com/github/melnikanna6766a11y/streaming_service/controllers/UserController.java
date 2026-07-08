@@ -1,13 +1,8 @@
 package com.github.melnikanna6766a11y.streaming_service.controllers;
 
-import com.github.melnikanna6766a11y.streaming_service.dto.UserDto;
 import com.github.melnikanna6766a11y.streaming_service.dto.UserResponse;
-import com.github.melnikanna6766a11y.streaming_service.entity.Profile;
-import com.github.melnikanna6766a11y.streaming_service.mappers.ProfileMapper;
 import com.github.melnikanna6766a11y.streaming_service.services.ProfileService;
-import com.github.melnikanna6766a11y.streaming_service.services.TrackService;
 import lombok.AllArgsConstructor;
-import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.bind.annotation.DeleteMapping;

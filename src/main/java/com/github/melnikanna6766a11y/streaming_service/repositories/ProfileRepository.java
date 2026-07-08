@@ -3,7 +3,6 @@ package com.github.melnikanna6766a11y.streaming_service.repositories;
 import com.github.melnikanna6766a11y.streaming_service.entity.Profile;
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.data.jpa.repository.Query;
 
 import java.util.Set;
 
