@@ -3,6 +3,7 @@ package com.github.melnikanna6766a11y.streaming_service.services;
 import com.github.melnikanna6766a11y.streaming_service.entity.Profile;
 import com.github.melnikanna6766a11y.streaming_service.entity.Role;
 import com.github.melnikanna6766a11y.streaming_service.repositories.ProfileRepository;
+import lombok.AllArgsConstructor;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -14,13 +15,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Service
+@AllArgsConstructor
 public class CustomDetailsService implements UserDetailsService {
 
     private final ProfileRepository profileRepository;
-
-    public CustomDetailsService(ProfileRepository profileRepository) {
-        this.profileRepository = profileRepository;
-    }
 
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
