@@ -16,10 +16,7 @@ import org.springframework.web.bind.annotation.RestController;
 @AllArgsConstructor
 public class RecommendationController {
 
-    private final ProfileService profileService;
     private final RecommendationService recommendationService;
-    private final PlaylistMapper playlistMapper;
-
 
     @RequestMapping("/recommendation")
     public RecommendationPageResponse homePage(@AuthenticationPrincipal UserDetails userDetails) {

@@ -10,6 +10,7 @@ import com.github.melnikanna6766a11y.streaming_service.entity.Album;
 import com.github.melnikanna6766a11y.streaming_service.entity.Genre;
 import com.github.melnikanna6766a11y.streaming_service.entity.Profile;
 import com.github.melnikanna6766a11y.streaming_service.entity.Track;
+import com.github.melnikanna6766a11y.streaming_service.exception.NoFoundIdException;
 import com.github.melnikanna6766a11y.streaming_service.mappers.PlaylistMapper;
 import com.github.melnikanna6766a11y.streaming_service.mappers.TrackMapper;
 import com.github.melnikanna6766a11y.streaming_service.repositories.CriteriaProfileRepository;
@@ -51,7 +52,10 @@ public class RecommendationService {
 
     @Transactional
     public Set<PlaylistDto> getPlaylistsByArtists(long id) {
-        List<Profile> followings =  criteriaProfileRepository.findFollowingArtistByProfile(id, roleRepository.findById(3L).orElseThrow()).stream().toList();
+        List<Profile> followings =  criteriaProfileRepository
+                .findFollowingArtistByProfile(id, roleRepository.findById(3L).orElseThrow(NoFoundIdException::new))
+                .stream()
+                .toList();
         Random random = new Random();
         Set<PlaylistDto> playlistDtos = new HashSet<>();
         int count = Math.min(followings.size(), 5);
@@ -75,7 +79,10 @@ public class RecommendationService {
 
     @Transactional
     public Set<AlbumDto> getAlbums(long id) {
-        List<Profile> followings =  criteriaProfileRepository.findFollowingArtistByProfile(id, roleRepository.findById(3L).orElseThrow()).stream().toList();
+        List<Profile> followings =  criteriaProfileRepository
+                .findFollowingArtistByProfile(id, roleRepository.findById(3L).orElseThrow(NoFoundIdException::new))
+                .stream()
+                .toList();
         Random random = new Random();
         Set<AlbumDto> albums = new HashSet<>();
         int count = Math.min(followings.size(), 5);

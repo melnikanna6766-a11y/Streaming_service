@@ -2,7 +2,7 @@ package com.github.melnikanna6766a11y.streaming_service.services;
 
 import com.github.melnikanna6766a11y.streaming_service.dto.SubscriptionPlanResponse;
 import com.github.melnikanna6766a11y.streaming_service.entity.Profile;
-import com.github.melnikanna6766a11y.streaming_service.entity.SubscriptionPlan;
+import com.github.melnikanna6766a11y.streaming_service.exception.NoFoundIdException;
 import com.github.melnikanna6766a11y.streaming_service.mappers.SubscriptionMapper;
 import com.github.melnikanna6766a11y.streaming_service.repositories.ProfileRepository;
 import com.github.melnikanna6766a11y.streaming_service.repositories.SubscriptionPlansRepository;
@@ -27,7 +27,7 @@ public class SubscriptionService {
     @Transactional
     public void saveSubscription(long subscriptionId, String userName) {
         Profile profile = profileRepository.findByUserName(userName);
-        profile.setSubscription(subscriptionPlansRepository.findById(subscriptionId).orElseThrow());
+        profile.setSubscription(subscriptionPlansRepository.findById(subscriptionId).orElseThrow(NoFoundIdException::new));
         profile.setSubscriptionEndDate(LocalDate.now().plusMonths(1));
         profileRepository.save(profile);
     }

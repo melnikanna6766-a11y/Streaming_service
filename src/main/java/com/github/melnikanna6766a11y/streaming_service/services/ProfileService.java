@@ -6,6 +6,7 @@ import com.github.melnikanna6766a11y.streaming_service.dto.ProfileResponse;
 import com.github.melnikanna6766a11y.streaming_service.dto.UserDto;
 import com.github.melnikanna6766a11y.streaming_service.dto.UserResponse;
 import com.github.melnikanna6766a11y.streaming_service.entity.Profile;
+import com.github.melnikanna6766a11y.streaming_service.exception.NoFoundIdException;
 import com.github.melnikanna6766a11y.streaming_service.mappers.ProfileMapper;
 import com.github.melnikanna6766a11y.streaming_service.mappers.TrackMapper;
 import com.github.melnikanna6766a11y.streaming_service.repositories.CountryCodeRepository;
@@ -31,7 +32,7 @@ public class ProfileService {
     private final TrackMapper trackMapper;
 
     public void saveProfile(long id, ProfileDto profileDto) {
-        Profile profile = profileRepository.findById(id).orElseThrow();
+        Profile profile = profileRepository.findById(id).orElseThrow(NoFoundIdException::new);
         profile.setUserName(profileDto.userName());
         profile.setProfilePhoto(profileDto.profilePhoto());
         profileRepository.save(profile);
@@ -46,17 +47,17 @@ public class ProfileService {
     }
 
     public void addProfile(Profile profile, long roleId ,String countryCode) {
-        profile.setRole(roleRepository.findById(roleId).orElseThrow());
-        profile.setCountryCode(countryCodeRepository.findById(countryCode).orElseThrow());
+        profile.setRole(roleRepository.findById(roleId).orElseThrow(NoFoundIdException::new));
+        profile.setCountryCode(countryCodeRepository.findById(countryCode).orElseThrow(NoFoundIdException::new));
         profileRepository.save(profile);
     }
 
     public ProfileResponse getProfileById(long id) {
-        return profileMapper.toProfileResponse(profileRepository.findById(id).orElseThrow());
+        return profileMapper.toProfileResponse(profileRepository.findById(id).orElseThrow(NoFoundIdException::new));
     }
 
     public UserResponse getUserInfo(long id) {
-        Profile profile = profileRepository.findById(id).orElseThrow();
+        Profile profile = profileRepository.findById(id).orElseThrow(NoFoundIdException::new);
         UserDto userDto = profileMapper.toArtistDto(profile);
         return new UserResponse(userDto, trackMapper.toTrackDtoList(trackRepository.findPopularTracksOfArtist(id, (Pageable) PageRequest.of(0, 10))));
     }
@@ -64,14 +65,14 @@ public class ProfileService {
     @Transactional
     public void saveFollow(long artistId, String userName) {
         Profile user = profileRepository.findByUserName(userName);
-        user.getFollowing().add(profileRepository.findById(artistId).orElseThrow());
+        user.getFollowing().add(profileRepository.findById(artistId).orElseThrow(NoFoundIdException::new));
         profileRepository.save(user);
     }
 
     @Transactional
     public void deleteFollow(long artistId, String userName) {
         Profile user = profileRepository.findByUserName(userName);
-        user.getFollowing().remove(profileRepository.findById(artistId).orElseThrow());
+        user.getFollowing().remove(profileRepository.findById(artistId).orElseThrow(NoFoundIdException::new));
         profileRepository.save(user);
     }
 
@@ -81,6 +82,6 @@ public class ProfileService {
 
     @Transactional
     public void deleteProfile(long id) {
-        profileRepository.delete(profileRepository.findById(id).orElseThrow());
+        profileRepository.delete(profileRepository.findById(id).orElseThrow(NoFoundIdException::new));
     }
 }
