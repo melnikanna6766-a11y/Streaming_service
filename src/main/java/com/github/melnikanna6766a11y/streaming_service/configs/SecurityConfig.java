@@ -28,7 +28,7 @@ public class SecurityConfig {
                 .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(
                         auth -> auth
-                                .requestMatchers("/streaming_service", "/streaming_service/signin", "/streaming_service/signup", "/streaming_service/signupArtist")
+                                .requestMatchers("/streaming_service", "/signin", "/signup", "/signupArtist")
                                 .permitAll()
                                 .anyRequest()
                                 .authenticated()
