@@ -4,6 +4,7 @@ import com.github.melnikanna6766a11y.streaming_service.dto.AlbumDto;
 import com.github.melnikanna6766a11y.streaming_service.dto.AlbumResponse;
 import com.github.melnikanna6766a11y.streaming_service.entity.Album;
 import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
 import org.mapstruct.MappingConstants;
 
 import java.util.Set;
@@ -14,6 +15,7 @@ public interface AlbumMapper {
 
     public Set<AlbumDto> toAlbumsDtoSet(Set<Album> albums);
 
+    @Mapping(target = "albumType", expression = "java(album.getAlbumType().getType())")
     public AlbumResponse toAlbumResponse(Album album);
 
 }

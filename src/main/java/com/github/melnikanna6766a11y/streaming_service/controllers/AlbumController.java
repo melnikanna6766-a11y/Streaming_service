@@ -1,5 +1,6 @@
 package com.github.melnikanna6766a11y.streaming_service.controllers;
 
+import com.github.melnikanna6766a11y.streaming_service.dto.AlbumRequest;
 import com.github.melnikanna6766a11y.streaming_service.dto.AlbumResponse;
 import com.github.melnikanna6766a11y.streaming_service.dto.TrackDto;
 import com.github.melnikanna6766a11y.streaming_service.services.AlbumService;
@@ -25,14 +26,14 @@ public class AlbumController {
 
     @RolesAllowed("ARTIST")
     @PostMapping("/{id}/edit")
-    public void editAlbum(@PathVariable long id, @RequestBody AlbumResponse album) {
+    public void editAlbum(@PathVariable long id, @RequestBody AlbumRequest album) {
         albumService.createAlbum(album);
     }
 
     @RolesAllowed("ARTIST")
     @PostMapping
-    public void createAlbum(@RequestBody AlbumResponse album) {
-        albumService.createAlbum(album);
+    public String createAlbum(@RequestBody AlbumRequest album) {
+        return albumService.createAlbum(album);
     }
 
     @RolesAllowed("ARTIST")
