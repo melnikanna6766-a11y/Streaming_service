@@ -107,7 +107,7 @@ public class RecommendationService {
         if (type.equals("byArtist")) {
            tracks = trackRepository.findTracksByArtist(playlist.playlistName());
         } else {
-           tracks = trackRepository.findTracksByGenres(genresRepository.findByGenre(playlist.playlistName()));
+           tracks = trackRepository.findTracksByGenres(genresRepository.findByGenre(playlist.playlistName()).orElseThrow(NoFoundIdException::new));
         }
         Random random = new Random();
         int count = Math.min(tracks.size(), 50);

@@ -12,6 +12,7 @@ import jakarta.persistence.ManyToMany;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.NamedAttributeNode;
 import jakarta.persistence.NamedEntityGraph;
+import jakarta.persistence.NamedEntityGraphs;
 import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -25,8 +26,15 @@ import java.util.Set;
 @Getter
 @Setter
 @NoArgsConstructor
-@NamedEntityGraph(name = "Profile.following",
-        attributeNodes = @NamedAttributeNode("following")
+@NamedEntityGraphs({
+        @NamedEntityGraph (
+                name = "Profile.following",
+                attributeNodes = @NamedAttributeNode("followers")),
+        @NamedEntityGraph (
+                name = "profile-role-country",
+                attributeNodes = {@NamedAttributeNode("role"), @NamedAttributeNode("countryCode")}
+        )
+}
 )
 public class Profile {
     @Id

@@ -10,7 +10,7 @@ public record AlbumResponse(
         long id,
         String albumName,
         LocalDate releaseDate,
-        AlbumType albumType,
+        String albumType,
         Set<TrackDto> tracks,
         Set<Label> labels) {
 }
