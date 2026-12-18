@@ -38,18 +38,20 @@ public class ProfileService {
         profileRepository.save(profile);
     }
 
-    public Profile getProfileByUserName(String userName) {
-        return profileRepository.findByUserName(userName);
+    public ProfileDto getProfileByUserName(String userName) {
+        Profile profile = profileRepository.findByUserName(userName);
+        return new ProfileDto(profile.getId(), profile.getUserName(), profile.getProfilePhoto());
     }
 
     public boolean haveProfile(String userName) {
         return profileRepository.findByUserName(userName) != null;
     }
 
-    public void addProfile(Profile profile, long roleId ,String countryCode) {
+    public ProfileDto addProfile(Profile profile, long roleId ,String countryCode) {
         profile.setRole(roleRepository.findById(roleId).orElseThrow(NoFoundIdException::new));
         profile.setCountryCode(countryCodeRepository.findById(countryCode).orElseThrow(NoFoundIdException::new));
-        profileRepository.save(profile);
+        Profile profileSaved = profileRepository.save(profile);
+        return new ProfileDto(profileSaved.getId(), profileSaved.getUserName(), profileSaved.getProfilePhoto());
     }
 
     public ProfileResponse getProfileById(long id) {
@@ -65,8 +67,11 @@ public class ProfileService {
     @Transactional
     public void saveFollow(long artistId, String userName) {
         Profile user = profileRepository.findByUserName(userName);
-        user.getFollowing().add(profileRepository.findById(artistId).orElseThrow(NoFoundIdException::new));
+        Profile artist = profileRepository.findById(artistId).orElseThrow(NoFoundIdException::new);
+        user.getFollowing().add(artist);
+        artist.getFollowers().add(user);
         profileRepository.save(user);
+        profileRepository.save(artist);
     }
 
     @Transactional

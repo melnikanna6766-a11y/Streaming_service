@@ -7,6 +7,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.Set;
 
 public interface ProfileRepository extends JpaRepository<Profile, Long> {
+    @EntityGraph(value = "profile-role-country")
     public Profile findByUserName(String username);
 
     @EntityGraph(value = "Profile.following")
