@@ -1,10 +1,6 @@
 package com.github.melnikanna6766a11y.streaming_service.services;
 
-import com.github.melnikanna6766a11y.streaming_service.dto.FollowingResponse;
-import com.github.melnikanna6766a11y.streaming_service.dto.ProfileDto;
-import com.github.melnikanna6766a11y.streaming_service.dto.ProfileResponse;
-import com.github.melnikanna6766a11y.streaming_service.dto.UserDto;
-import com.github.melnikanna6766a11y.streaming_service.dto.UserResponse;
+import com.github.melnikanna6766a11y.streaming_service.dto.*;
 import com.github.melnikanna6766a11y.streaming_service.entity.Profile;
 import com.github.melnikanna6766a11y.streaming_service.exception.NoFoundIdException;
 import com.github.melnikanna6766a11y.streaming_service.mappers.ProfileMapper;
@@ -18,7 +14,6 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.awt.print.Pageable;
 import java.util.Set;
 
 @Service
@@ -31,11 +26,16 @@ public class ProfileService {
     private final TrackRepository trackRepository;
     private final TrackMapper trackMapper;
 
-    public void saveProfile(long id, ProfileDto profileDto) {
+    public ProfileResponse editProfile(long id, ProfileRequest profileRequest) {
         Profile profile = profileRepository.findById(id).orElseThrow(NoFoundIdException::new);
-        profile.setUserName(profileDto.userName());
-        profile.setProfilePhoto(profileDto.profilePhoto());
-        profileRepository.save(profile);
+        profile = profileMapper.updateProfile(profileRequest, profile);
+        if (profileRequest.countryCode() != null) {
+            profile.setCountryCode(
+                    countryCodeRepository.findById(profileRequest.countryCode())
+                            .orElseThrow(NoFoundIdException::new)
+            );
+        }
+        return profileMapper.toProfileResponse(profileRepository.save(profile));
     }
 
     public ProfileDto getProfileByUserName(String userName) {
@@ -58,10 +58,10 @@ public class ProfileService {
         return profileMapper.toProfileResponse(profileRepository.findById(id).orElseThrow(NoFoundIdException::new));
     }
 
-    public UserResponse getUserInfo(long id) {
+    public UserResponse getUserInfo(long id, int page, int size) {
         Profile profile = profileRepository.findById(id).orElseThrow(NoFoundIdException::new);
         UserDto userDto = profileMapper.toArtistDto(profile);
-        return new UserResponse(userDto, trackMapper.toTrackDtoList(trackRepository.findPopularTracksOfArtist(id, (Pageable) PageRequest.of(0, 10))));
+        return new UserResponse(userDto, trackMapper.toTrackDtoLPage(trackRepository.findPopularTracksOfArtist(profile, PageRequest.of(page, size))));
     }
 
     @Transactional
@@ -82,7 +82,7 @@ public class ProfileService {
     }
 
     public Set<FollowingResponse> getFollowings(long id) {
-        return profileMapper.toFollowingResponseSet(profileRepository.findFollowingById(id));
+        return profileMapper.toFollowingResponseSet(profileRepository.findFollowing(id));
     }
 
     @Transactional

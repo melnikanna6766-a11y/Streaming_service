@@ -29,7 +29,7 @@ import java.util.Set;
 @NamedEntityGraphs({
         @NamedEntityGraph (
                 name = "Profile.following",
-                attributeNodes = @NamedAttributeNode("followers")),
+                attributeNodes = @NamedAttributeNode("following")),
         @NamedEntityGraph (
                 name = "profile-role-country",
                 attributeNodes = {@NamedAttributeNode("role"), @NamedAttributeNode("countryCode")}
