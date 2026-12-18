@@ -5,12 +5,7 @@ import com.github.melnikanna6766a11y.streaming_service.services.ProfileService;
 import lombok.AllArgsConstructor;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.userdetails.UserDetails;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/streaming_service/user")
@@ -19,8 +14,12 @@ public class UserController {
     private final ProfileService profileService;
 
     @GetMapping("/{id}")
-    public UserResponse getUser(@PathVariable long id) {
-        return profileService.getUserInfo(id);
+    public UserResponse getUser(
+            @PathVariable long id,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size
+    ) {
+        return profileService.getUserInfo(id, page, size);
     }
 
     @PostMapping("/{id}")

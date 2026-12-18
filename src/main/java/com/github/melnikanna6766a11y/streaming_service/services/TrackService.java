@@ -11,13 +11,12 @@ import com.github.melnikanna6766a11y.streaming_service.repositories.ProfileRepos
 import com.github.melnikanna6766a11y.streaming_service.repositories.TrackPlaylistRepository;
 import com.github.melnikanna6766a11y.streaming_service.repositories.TrackRepository;
 import lombok.AllArgsConstructor;
+import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.awt.print.Pageable;
 import java.time.LocalDate;
-import java.util.List;
 
 @Service
 @AllArgsConstructor
@@ -28,8 +27,9 @@ public class TrackService {
     private final TrackPlaylistRepository trackPlaylistRepository;
     private final TrackMapper trackMapper;
 
-    public List<TrackDto> getPopularTracksOfArtist(long id) {
-        return trackMapper.toTrackDtoList(trackRepository.findPopularTracksOfArtist(id, (Pageable) PageRequest.of(0, 10)));
+    public Page<TrackDto> getPopularTracksOfArtist(long id) {
+        Profile profile = profileRepository.findById(id).orElseThrow(NoFoundIdException::new);
+        return trackMapper.toTrackDtoLPage(trackRepository.findPopularTracksOfArtist(profile, PageRequest.of(0, 10)));
     }
 
     @Transactional

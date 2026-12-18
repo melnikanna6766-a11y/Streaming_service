@@ -1,17 +1,11 @@
 package com.github.melnikanna6766a11y.streaming_service.controllers;
 
 import com.github.melnikanna6766a11y.streaming_service.dto.FollowingResponse;
-import com.github.melnikanna6766a11y.streaming_service.dto.ProfileDto;
+import com.github.melnikanna6766a11y.streaming_service.dto.ProfileRequest;
 import com.github.melnikanna6766a11y.streaming_service.dto.ProfileResponse;
 import com.github.melnikanna6766a11y.streaming_service.services.ProfileService;
 import lombok.AllArgsConstructor;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.Set;
 
@@ -37,8 +31,8 @@ public class ProfileController {
         profileService.deleteProfile(id);
     }
 
-    @PostMapping("/{id}")
-    public void editProfile(@PathVariable long id, @RequestBody ProfileDto profileDto) {
-        profileService.saveProfile(id, profileDto);
+    @PatchMapping("/{id}")
+    public ProfileResponse editProfile(@PathVariable long id, @RequestBody ProfileRequest profileRequest) {
+        return profileService.editProfile(id, profileRequest);
     }
 }
