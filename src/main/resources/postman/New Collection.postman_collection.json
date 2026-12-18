@@ -1,0 +1,384 @@
+{
+  "info": {
+    "_postman_id": "853e29f9-5625-413e-a9f0-369cdf555ec1",
+    "name": "New Collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "56345238",
+    "_collection_link": "https://go.postman.co/collection/56345238-853e29f9-5625-413e-a9f0-369cdf555ec1?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "AlbumController",
+      "item": [
+        {
+          "name": "createAlbum",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_0otn}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"albumName\": \"Автопортреты\",\r\n    \"releaseDate\": \"2015-01-01\",\r\n    \"albumType\": \"ALBUM\",\r\n    \"labels\": [\"hahaha\"]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:9090/album",
+              "host": [
+                "localhost"
+              ],
+              "port": "9090",
+              "path": [
+                "album"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "getAlbum",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiLQpdCw0YHQutC4IiwiaWF0IjoxNzk3NDE4NjY1LCJleHAiOjE3OTc0MTk1NjV9.PKOALUhUkbzHVeS4jXhmbLQY4oXNxdsA-0nsoUeH0Vt6y-nS5MoCWo7CB7kMLuo-FU7wlPqxZGjcfESIq5GhzQ",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "localhost:9090/album/3",
+              "host": [
+                "localhost"
+              ],
+              "port": "9090",
+              "path": [
+                "album",
+                "3"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "editAlbum",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"albumName\": null,\r\n    \"releaseDate\": \"2015-01-11\",\r\n    \"albumType\": null,\r\n    \"labels\": null\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:9090/album/3",
+              "host": [
+                "localhost"
+              ],
+              "port": "9090",
+              "path": [
+                "album",
+                "3"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "addTrackInAlbum *",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"trackName\": \"Отопление\",\r\n    \"track\": \"\",\r\n    \"genres\": [\"Russian rap\"]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:9090/album/3",
+              "host": [
+                "localhost"
+              ],
+              "port": "9090",
+              "path": [
+                "album",
+                "3"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Authorization",
+      "item": [
+        {
+          "name": "signupArtist",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "localhost:9090/signupArtist?userName=Хаски&password=password&countryCode=RU",
+              "host": [
+                "localhost"
+              ],
+              "port": "9090",
+              "path": [
+                "signupArtist"
+              ],
+              "query": [
+                {
+                  "key": "userName",
+                  "value": "Хаски"
+                },
+                {
+                  "key": "password",
+                  "value": "password"
+                },
+                {
+                  "key": "countryCode",
+                  "value": "RU"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "signInProfile",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "localhost:9090/signin?userName=Хаски&password=password",
+              "host": [
+                "localhost"
+              ],
+              "port": "9090",
+              "path": [
+                "signin"
+              ],
+              "query": [
+                {
+                  "key": "userName",
+                  "value": "Хаски"
+                },
+                {
+                  "key": "password",
+                  "value": "password"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "signupProfile",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "localhost:9090/signup?userName=dfgh&password=123&countryCode=RU",
+              "host": [
+                "localhost"
+              ],
+              "port": "9090",
+              "path": [
+                "signup"
+              ],
+              "query": [
+                {
+                  "key": "userName",
+                  "value": "dfgh"
+                },
+                {
+                  "key": "password",
+                  "value": "123"
+                },
+                {
+                  "key": "countryCode",
+                  "value": "RU"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "PlaylistController",
+      "item": [
+        {
+          "name": "getGeneratedPlaylist *",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": ""
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "RecommendationControlle",
+      "item": [
+        {
+          "name": "recommend *",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_11ue}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "localhost:9090/recommendation",
+              "host": [
+                "localhost"
+              ],
+              "port": "9090",
+              "path": [
+                "recommendation"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "UserController",
+      "item": [
+        {
+          "name": "follow",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_1a3r}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "localhost:9090/streaming_service/user/1",
+              "host": [
+                "localhost"
+              ],
+              "port": "9090",
+              "path": [
+                "streaming_service",
+                "user",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "ProfileController",
+      "item": [
+        {
+          "name": "getFollowing",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_000u}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "localhost:9090/user/2/following",
+              "host": [
+                "localhost"
+              ],
+              "port": "9090",
+              "path": [
+                "user",
+                "2",
+                "following"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "json_web_token_0vpv",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_0otn",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_08st",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_11ue",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_1cen",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_000u",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_1a3r",
+      "secret": true
+    }
+  ]
+}
