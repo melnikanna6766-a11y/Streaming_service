@@ -3,10 +3,12 @@ package com.github.melnikanna6766a11y.streaming_service.controllers;
 import com.github.melnikanna6766a11y.streaming_service.dto.AlbumRequest;
 import com.github.melnikanna6766a11y.streaming_service.dto.AlbumResponse;
 import com.github.melnikanna6766a11y.streaming_service.dto.TrackDto;
+import com.github.melnikanna6766a11y.streaming_service.dto.TrackRequest;
 import com.github.melnikanna6766a11y.streaming_service.services.AlbumService;
 import jakarta.annotation.security.RolesAllowed;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -25,9 +27,9 @@ public class AlbumController {
     }
 
     @RolesAllowed("ARTIST")
-    @PostMapping("/{id}/edit")
-    public void editAlbum(@PathVariable long id, @RequestBody AlbumRequest album) {
-        albumService.createAlbum(album);
+    @PatchMapping("/{id}")
+    public long editAlbum(@PathVariable long id, @RequestBody AlbumRequest album) {
+        return albumService.editAlbum(id, album);
     }
 
     @RolesAllowed("ARTIST")
@@ -38,7 +40,7 @@ public class AlbumController {
 
     @RolesAllowed("ARTIST")
     @PostMapping("/{id}")
-    public void addTrackInAlbum(@RequestBody TrackDto trackDto, @PathVariable long id) {
-        albumService.addTrackInAlbum(trackDto, id);
+    public long addTrackInAlbum(@RequestBody TrackRequest trackRequest, @PathVariable long id) {
+        return albumService.addTrackInAlbum(trackRequest, id);
     }
 }

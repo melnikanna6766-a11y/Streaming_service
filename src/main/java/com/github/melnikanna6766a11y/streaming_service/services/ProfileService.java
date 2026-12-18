@@ -67,8 +67,11 @@ public class ProfileService {
     @Transactional
     public void saveFollow(long artistId, String userName) {
         Profile user = profileRepository.findByUserName(userName);
-        user.getFollowing().add(profileRepository.findById(artistId).orElseThrow(NoFoundIdException::new));
+        Profile artist = profileRepository.findById(artistId).orElseThrow(NoFoundIdException::new);
+        user.getFollowing().add(artist);
+        artist.getFollowers().add(user);
         profileRepository.save(user);
+        profileRepository.save(artist);
     }
 
     @Transactional

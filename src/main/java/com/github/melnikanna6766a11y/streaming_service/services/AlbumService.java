@@ -4,6 +4,7 @@ import com.github.melnikanna6766a11y.streaming_service.dto.AlbumRequest;
 import com.github.melnikanna6766a11y.streaming_service.dto.AlbumResponse;
 import com.github.melnikanna6766a11y.streaming_service.dto.GenreDto;
 import com.github.melnikanna6766a11y.streaming_service.dto.TrackDto;
+import com.github.melnikanna6766a11y.streaming_service.dto.TrackRequest;
 import com.github.melnikanna6766a11y.streaming_service.entity.Album;
 import com.github.melnikanna6766a11y.streaming_service.entity.Genre;
 import com.github.melnikanna6766a11y.streaming_service.entity.Label;
@@ -48,17 +49,33 @@ public class AlbumService {
         return albumsRepository.save(newAlbum).getAlbumName();
     }
 
-    public void addTrackInAlbum(TrackDto trackDto,long id) {
+    public long addTrackInAlbum(TrackRequest trackRequest, long id) {
         Album album = albumsRepository.findById(id).orElseThrow(NoFoundIdException::new);
         Track track = new Track();
         Set<Genre> genres = new HashSet<>();
-        track.setTrackName(trackDto.trackName());
-        track.setTrack(trackDto.track());
-        for (GenreDto genre: trackDto.genres()){
-            genres.add(genresRepository.findById(genre.id()).orElseThrow(NoFoundIdException::new));
+        track.setTrackName(trackRequest.trackName());
+        track.setTrack(trackRequest.track());
+        for (String genre: trackRequest.genres()){
+            genres.add(genresRepository.findByGenre(genre).orElseThrow(NoFoundIdException::new));
         }
         track.setGenres(genres);
         album.getTracks().add(track);
-        albumsRepository.save(album);
+        return albumsRepository.save(album).getId();
+    }
+
+    public long editAlbum(long id, AlbumRequest albumRequest) {
+        Album album = albumsRepository.findById(id).orElseThrow(NoFoundIdException::new);
+        Album updatedAlbum = albumMapper.updateAlbum(albumRequest, album);
+        if (albumRequest.albumType() != null) {
+            updatedAlbum.setAlbumType(albumTypeRepository.findByType(albumRequest.albumType()).orElseThrow(NoFoundIdException::new));
+        }
+        if (albumRequest.labels() != null) {
+            Set<Label> labels = new HashSet<>();
+            for (String label : albumRequest.labels()) {
+                labels.add(labelsRepository.findByLabelName(label).orElseThrow(NoFoundIdException::new));
+            }
+            updatedAlbum.setLabels(labels);
+        }
+        return albumsRepository.save(updatedAlbum).getId();
     }
 }

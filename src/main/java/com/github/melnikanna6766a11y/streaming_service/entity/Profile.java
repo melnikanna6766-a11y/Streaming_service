@@ -26,10 +26,14 @@ import java.util.Set;
 @Getter
 @Setter
 @NoArgsConstructor
-@NamedEntityGraphs({@NamedEntityGraph (name = "Profile.following",
-        attributeNodes = @NamedAttributeNode("following")),
-        @NamedEntityGraph (name = "profile-role-country",
-                attributeNodes = {@NamedAttributeNode("role"), @NamedAttributeNode("countryCode")})
+@NamedEntityGraphs({
+        @NamedEntityGraph (
+                name = "Profile.following",
+                attributeNodes = @NamedAttributeNode("followers")),
+        @NamedEntityGraph (
+                name = "profile-role-country",
+                attributeNodes = {@NamedAttributeNode("role"), @NamedAttributeNode("countryCode")}
+        )
 }
 )
 public class Profile {
