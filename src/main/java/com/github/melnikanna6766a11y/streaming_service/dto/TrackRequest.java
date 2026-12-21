@@ -4,7 +4,6 @@ import java.util.Set;
 
 public record TrackRequest(
         String trackName,
-        byte[] track,
         Set<String> genres
 ) {
 }

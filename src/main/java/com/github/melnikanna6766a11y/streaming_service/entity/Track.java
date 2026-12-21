@@ -28,6 +28,9 @@ public class Track {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column
+    private String author;
+
     @Column(name = "track_name")
     private String trackName;
 
