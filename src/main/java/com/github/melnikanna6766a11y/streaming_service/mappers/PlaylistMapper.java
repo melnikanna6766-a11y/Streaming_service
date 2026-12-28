@@ -5,6 +5,7 @@ import com.github.melnikanna6766a11y.streaming_service.dto.PlaylistResponse;
 import com.github.melnikanna6766a11y.streaming_service.dto.ProfilePlaylistDto;
 import com.github.melnikanna6766a11y.streaming_service.entity.Playlist;
 import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
 import org.mapstruct.MappingConstants;
 
 import java.util.List;
