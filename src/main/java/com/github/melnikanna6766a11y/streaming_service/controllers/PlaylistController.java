@@ -32,9 +32,10 @@ public class PlaylistController {
         return playlistService.getPlaylistById(playlistId);
     }
 
-//    public Long createPlaylist() {
-//
-//    }
+    @PostMapping()
+    public Long createPlaylist(@RequestParam String playlistName, @AuthenticationPrincipal UserDetails userDetails) {
+        return playlistService.createPlaylist(playlistName, userDetails);
+    }
 
     @GetMapping("/mix")
     public GeneratePlaylistResponse getGeneratedPlaylist(

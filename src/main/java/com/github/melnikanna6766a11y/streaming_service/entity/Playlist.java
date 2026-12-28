@@ -1,14 +1,6 @@
 package com.github.melnikanna6766a11y.streaming_service.entity;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.FetchType;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.ManyToMany;
-import jakarta.persistence.OneToMany;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -20,6 +12,14 @@ import java.util.Set;
 @NoArgsConstructor
 @Getter
 @Setter
+@NamedEntityGraphs({
+        @NamedEntityGraph(
+                name = "playlist-track",
+                attributeNodes = {
+                        @NamedAttributeNode("tracks")
+                }
+        )
+})
 public class Playlist {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

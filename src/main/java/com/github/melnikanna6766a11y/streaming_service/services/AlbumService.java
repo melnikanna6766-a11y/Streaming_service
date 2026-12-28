@@ -5,10 +5,7 @@ import com.github.melnikanna6766a11y.streaming_service.dto.AlbumResponse;
 import com.github.melnikanna6766a11y.streaming_service.dto.GenreDto;
 import com.github.melnikanna6766a11y.streaming_service.dto.TrackDto;
 import com.github.melnikanna6766a11y.streaming_service.dto.TrackRequest;
-import com.github.melnikanna6766a11y.streaming_service.entity.Album;
-import com.github.melnikanna6766a11y.streaming_service.entity.Genre;
-import com.github.melnikanna6766a11y.streaming_service.entity.Label;
-import com.github.melnikanna6766a11y.streaming_service.entity.Track;
+import com.github.melnikanna6766a11y.streaming_service.entity.*;
 import com.github.melnikanna6766a11y.streaming_service.exception.NoFoundIdException;
 import com.github.melnikanna6766a11y.streaming_service.mappers.AlbumMapper;
 import com.github.melnikanna6766a11y.streaming_service.repositories.*;
@@ -28,6 +25,7 @@ public class AlbumService {
     private final TrackRepository trackRepository;
     private final AlbumMapper albumMapper;
     private final LabelRepository labelsRepository;
+    private final ProfileRepository profileRepository;
 
     public AlbumResponse getAlbumById(long id) {
         return albumMapper.toAlbumResponse(albumsRepository.findById(id).orElseThrow(NoFoundIdException::new));
@@ -47,6 +45,7 @@ public class AlbumService {
         return albumsRepository.save(newAlbum).getId();
     }
 
+    @Transactional
     public long addTrackInAlbum(long id, long trackId, UserDetails userDetails) {
         Album album = albumsRepository.findById(id).orElseThrow(NoFoundIdException::new);
         Set<Track> tracks = album.getTracks();
@@ -54,11 +53,17 @@ public class AlbumService {
         if (track.getAuthor().equals(userDetails.getUsername())) {
             tracks.add(track);
             album.setTracks(tracks);
+            Profile profile = profileRepository.findByUserName(userDetails.getUsername());
+            profile.getAlbums().add(album);
+            track.setAlbum(album);
+            trackRepository.save(track);
+            profileRepository.save(profile);
             return albumsRepository.save(album).getId();
         }
         return 0;
     }
 
+    @Transactional
     public long editAlbum(long id, AlbumRequest albumRequest) {
         Album album = albumsRepository.findById(id).orElseThrow(NoFoundIdException::new);
         Album updatedAlbum = albumMapper.updateAlbum(albumRequest, album);

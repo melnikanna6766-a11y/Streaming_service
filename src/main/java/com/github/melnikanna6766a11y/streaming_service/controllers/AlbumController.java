@@ -27,7 +27,7 @@ public class AlbumController {
 
     @RolesAllowed("ARTIST")
     @PatchMapping("/{id}")
-    public long editAlbum(@PathVariable long id, @RequestBody AlbumRequest album) {
+    public Long editAlbum(@PathVariable long id, @RequestBody AlbumRequest album) {
         return albumService.editAlbum(id, album);
     }
 

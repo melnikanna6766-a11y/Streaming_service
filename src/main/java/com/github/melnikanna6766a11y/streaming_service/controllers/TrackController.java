@@ -9,6 +9,8 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Set;
 
 @RestController
@@ -37,13 +39,21 @@ public class TrackController {
         return trackService.getTrack(id);
     }
 
-    @PostMapping("/{id}")
-    public void saveTrackInPlaylist(@PathVariable long id, @AuthenticationPrincipal UserDetails userDetails, @RequestParam long playlistId) {
+    @PostMapping("/{playlistId}/{id}")
+    public void saveTrackInPlaylist(
+            @PathVariable long id,
+            @AuthenticationPrincipal UserDetails userDetails,
+            @PathVariable long playlistId
+    ) {
         trackService.saveTrackInPlaylist(id, userDetails.getUsername(), playlistId);
     }
 
     @DeleteMapping("/{playlistId}/{id}")
-    public void deleteTrackFromPlaylist(@PathVariable long id, @AuthenticationPrincipal UserDetails userDetails, @PathVariable long playlistId) {
+    public void deleteTrackFromPlaylist(
+            @PathVariable long id,
+            @AuthenticationPrincipal UserDetails userDetails,
+            @PathVariable long playlistId
+    ) {
         trackService.deleteTrackFromPlaylist(id, userDetails.getUsername(), playlistId);
     }
 }
